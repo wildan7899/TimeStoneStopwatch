@@ -1,10 +1,10 @@
-// Menyimpan data waktu dan status stopwatch
+// Class ini menyimpan hitungan waktu dan status stopwatch
 public final class Stopwatch {
 
     private int jam;
     private int menit;
     private int detik;
-    private int centidetik;
+    private int seperseratusDetik; // 0 sampai 99 (100 = 1 detik)
     private boolean berjalan;
     private boolean dijeda;
 
@@ -37,20 +37,20 @@ public final class Stopwatch {
         jam = 0;
         menit = 0;
         detik = 0;
-        centidetik = 0;
+        seperseratusDetik = 0;
         berjalan = false;
         dijeda = false;
     }
 
-    // Dipanggil setiap 10 ms (1 centidetik) oleh Timer
+    // Menambah waktu setiap kali Timer berdetak (tiap 10 milidetik)
     public void tambahWaktu() {
         if (!berjalan) {
             return;
         }
 
-        centidetik++;
-        if (centidetik == 100) {
-            centidetik = 0;
+        seperseratusDetik++;
+        if (seperseratusDetik == 100) {
+            seperseratusDetik = 0;
             detik++;
         }
         if (detik == 60) {
@@ -63,11 +63,12 @@ public final class Stopwatch {
         }
     }
 
-    public String getWaktuFormat() {
-        return String.format("%02d:%02d:%02d.%02d", jam, menit, detik, centidetik);
+    // %02d membuat angka selalu 2 digit, contohnya 5 ditulis 05
+    public String ambilTeksWaktu() {
+        return String.format("%02d:%02d:%02d.%02d", jam, menit, detik, seperseratusDetik);
     }
 
-    public String getStatus() {
+    public String ambilStatus() {
         if (berjalan) {
             return "RUNNING";
         } else if (dijeda) {
@@ -77,15 +78,15 @@ public final class Stopwatch {
         }
     }
 
-    public boolean isBerjalan() {
+    public boolean sedangBerjalan() {
         return berjalan;
     }
 
-    public boolean isDijeda() {
+    public boolean sedangDijeda() {
         return dijeda;
     }
 
-    public boolean isNol() {
-        return jam == 0 && menit == 0 && detik == 0 && centidetik == 0;
+    public boolean waktuMasihNol() {
+        return jam == 0 && menit == 0 && detik == 0 && seperseratusDetik == 0;
     }
 }

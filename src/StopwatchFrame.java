@@ -4,9 +4,10 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
 
-// Top-level Container Class: JFrame
+// Top-level Container Class: JFrame sebagai jendela utama aplikasi
 public final class StopwatchFrame extends JFrame {
 
+    // Penanda versi class bawaan Java supaya tidak muncul peringatan kuning
     private static final long serialVersionUID = 1L;
 
     private final StopwatchPanel stopwatchPanel;
@@ -17,12 +18,12 @@ public final class StopwatchFrame extends JFrame {
         setLayout(new BorderLayout());
         setSize(580, 420);
         setMinimumSize(new Dimension(520, 380));
-        setLocationRelativeTo(null);
+        setLocationRelativeTo(null); // Membuka jendela tepat di tengah layar
 
         stopwatchPanel = new StopwatchPanel(stopwatch);
         add(stopwatchPanel, BorderLayout.CENTER);
 
-        // Hentikan timer saat jendela ditutup
+        // Menghentikan timer saat pengguna menutup jendela
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -31,7 +32,7 @@ public final class StopwatchFrame extends JFrame {
         });
     }
 
-    public StopwatchPanel getStopwatchPanel() {
+    public StopwatchPanel ambilPanelStopwatch() {
         return stopwatchPanel;
     }
 }

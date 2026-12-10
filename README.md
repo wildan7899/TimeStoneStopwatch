@@ -21,7 +21,7 @@ Proyek ini dibuat untuk memenuhi tugas eksplorasi GUI mata kuliah **Pemrograman 
 - **Pause**: Menghentikan sementara stopwatch tanpa mereset waktu.
 - **Resume**: Melanjutkan stopwatch dari waktu terakhir saat dijeda.
 - **Reset**: Mengembalikan waktu ke `00:00:00.00` dan status ke `READY`.
-- **Format Waktu `HH:mm:ss.SS`**: Dihitung menggunakan variabel sederhana (`jam`, `menit`, `detik`, `centidetik`) yang diperbarui oleh `javax.swing.Timer` setiap 10 ms.
+- **Format Waktu `HH:mm:ss.SS`**: Dihitung menggunakan variabel sederhana (`jam`, `menit`, `detik`, `seperseratusDetik`) yang diperbarui oleh `javax.swing.Timer` setiap 10 ms.
 - **Indikator Status**: Menampilkan status stopwatch (`READY`, `RUNNING`, `PAUSED`) dan otomatis mengatur tombol yang aktif/nonaktif.
 
 ---
@@ -73,16 +73,15 @@ public final class StopwatchFrame extends JFrame {
 - **Potongan Kode Aktual**:
 ```java
 JPanel panelTengah = new JPanel(new GridLayout(2, 1, 0, 8));
-panelTengah.setBackground(WARNA_KARTU);
-panelTengah.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createLineBorder(WARNA_EMAS, 2),
-        BorderFactory.createCompoundBorder(
-                BorderFactory.createEmptyBorder(6, 6, 6, 6),
-                BorderFactory.createLineBorder(WARNA_EMERALD, 1)
-        )
-));
+panelTengah.setBackground(WARNA_KOTAK);
+
+Border garisEmas = BorderFactory.createLineBorder(WARNA_EMAS, 2);
+Border garisHijau = BorderFactory.createLineBorder(WARNA_HIJAU_TERANG, 1);
+Border jarakGaris = BorderFactory.createEmptyBorder(6, 6, 6, 6);
+Border bingkaiDalam = BorderFactory.createCompoundBorder(jarakGaris, garisHijau);
+panelTengah.setBorder(BorderFactory.createCompoundBorder(garisEmas, bingkaiDalam));
 ```
-- **Penerapan**: `StopwatchPanel`, `panelHeader`, `panelTengah`, `panelBawah`, dan `panelTombol` semuanya menggunakan `JPanel` standar Java Swing.
+- **Penerapan**: `StopwatchPanel`, `panelAtas`, `panelTengah`, `panelBawah`, dan `panelTombol` semuanya menggunakan `JPanel` standar Java Swing.
 
 ---
 
@@ -92,14 +91,14 @@ panelTengah.setBorder(BorderFactory.createCompoundBorder(
 - **Lokasi File**: [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
-private final JLabel lblWaktu = new JLabel("00:00:00.00", SwingConstants.CENTER);
-private final JLabel lblStatus = new JLabel("READY", SwingConstants.CENTER);
-private final JButton btnStart = new JButton("Start");
-private final JButton btnPause = new JButton("Pause");
-private final JButton btnResume = new JButton("Resume");
-private final JButton btnReset = new JButton("Reset");
+private final JLabel labelWaktu = new JLabel("00:00:00.00", SwingConstants.CENTER);
+private final JLabel labelStatus = new JLabel("READY", SwingConstants.CENTER);
+private final JButton tombolStart = new JButton("Start");
+private final JButton tombolPause = new JButton("Pause");
+private final JButton tombolResume = new JButton("Resume");
+private final JButton tombolReset = new JButton("Reset");
 ```
-- **Penerapan**: `lblWaktu` dan `lblStatus` berada di tengah kotak berbingkai emas-emerald, sedangkan 4 `JButton` (`Start`, `Pause`, `Resume`, `Reset`) mengendalikan state stopwatch.
+- **Penerapan**: `labelWaktu` dan `labelStatus` berada di tengah kotak berbingkai emas-emerald, sedangkan 4 `JButton` (`Start`, `Pause`, `Resume`, `Reset`) mengendalikan state stopwatch.
 
 ---
 
@@ -111,7 +110,7 @@ private final JButton btnReset = new JButton("Reset");
 ```java
 // BorderLayout pada StopwatchPanel
 setLayout(new BorderLayout(0, 16));
-add(panelHeader, BorderLayout.NORTH);
+add(panelAtas, BorderLayout.NORTH);
 add(panelTengah, BorderLayout.CENTER);
 add(panelBawah, BorderLayout.SOUTH);
 
@@ -129,23 +128,23 @@ JPanel panelTombol = new JPanel(new GridLayout(1, 4, 12, 0));
 - **Lokasi File**: [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
-btnStart.addActionListener(new ActionListener() {
+tombolStart.addActionListener(new ActionListener() {
     @Override
     public void actionPerformed(ActionEvent e) {
         stopwatch.start();
         if (!timer.isRunning()) {
             timer.start();
         }
-        perbaruiTampilan();
+        updateTampilan();
     }
 });
 
-btnPause.addActionListener(new ActionListener() {
+tombolPause.addActionListener(new ActionListener() {
     @Override
     public void actionPerformed(ActionEvent e) {
         stopwatch.pause();
         timer.stop();
-        perbaruiTampilan();
+        updateTampilan();
     }
 });
 ```
