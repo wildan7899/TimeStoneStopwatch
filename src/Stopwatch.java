@@ -1,91 +1,91 @@
-// Logika stopwatch memakai System.nanoTime() agar waktu tetap akurat
+// Menyimpan data waktu dan status stopwatch
 public final class Stopwatch {
 
-    private static final long NANOS_PER_MILLI = 1_000_000L;
-    private static final long MILLIS_PER_MINUTE = 60_000L;
-
-    private long startTimeNanos;
-    private long accumulatedNanos;
-    private boolean running;
-    private boolean paused;
+    private int jam;
+    private int menit;
+    private int detik;
+    private int centidetik;
+    private boolean berjalan;
+    private boolean dijeda;
 
     public Stopwatch() {
         reset();
     }
 
     public void start() {
-        if (running || paused) {
-            return;
+        if (!berjalan && !dijeda) {
+            reset();
+            berjalan = true;
         }
-        accumulatedNanos = 0L;
-        startTimeNanos = System.nanoTime();
-        running = true;
-        paused = false;
     }
 
     public void pause() {
-        if (!running) {
-            return;
+        if (berjalan) {
+            berjalan = false;
+            dijeda = true;
         }
-        accumulatedNanos += System.nanoTime() - startTimeNanos;
-        running = false;
-        paused = true;
     }
 
     public void resume() {
-        if (running || !paused) {
-            return;
+        if (!berjalan && dijeda) {
+            berjalan = true;
+            dijeda = false;
         }
-        startTimeNanos = System.nanoTime();
-        running = true;
-        paused = false;
     }
 
     public void reset() {
-        startTimeNanos = 0L;
-        accumulatedNanos = 0L;
-        running = false;
-        paused = false;
+        jam = 0;
+        menit = 0;
+        detik = 0;
+        centidetik = 0;
+        berjalan = false;
+        dijeda = false;
     }
 
-    public long getElapsedNanos() {
-        if (running) {
-            return accumulatedNanos + (System.nanoTime() - startTimeNanos);
+    // Dipanggil setiap 10 ms (1 centidetik) oleh Timer
+    public void tambahWaktu() {
+        if (!berjalan) {
+            return;
         }
-        return accumulatedNanos;
+
+        centidetik++;
+        if (centidetik == 100) {
+            centidetik = 0;
+            detik++;
+        }
+        if (detik == 60) {
+            detik = 0;
+            menit++;
+        }
+        if (menit == 60) {
+            menit = 0;
+            jam++;
+        }
     }
 
-    // Format tampilan waktu HH:mm:ss.SS
-    public String getFormattedTime() {
-        long totalMillis = getElapsedNanos() / NANOS_PER_MILLI;
-        long centiseconds = (totalMillis / 10L) % 100L;
-        long seconds = (totalMillis / 1000L) % 60L;
-        long minutes = (totalMillis / 60_000L) % 60L;
-        long hours = totalMillis / 3_600_000L;
-        return String.format("%02d:%02d:%02d.%02d", hours, minutes, seconds, centiseconds);
+    public String getWaktuFormat() {
+        return String.format("%02d:%02d:%02d.%02d", jam, menit, detik, centidetik);
     }
 
-    // Progres detik 0.0 - 1.0 untuk panjang busur lingkaran
-    public double getSecondProgress() {
-        long totalMillis = getElapsedNanos() / NANOS_PER_MILLI;
-        return (totalMillis % MILLIS_PER_MINUTE) / (double) MILLIS_PER_MINUTE;
-    }
-
-    public boolean isRunning() {
-        return running;
-    }
-
-    public boolean isPaused() {
-        return paused;
-    }
-
-    public String getStatusText() {
-        if (running) {
+    public String getStatus() {
+        if (berjalan) {
             return "RUNNING";
-        }
-        if (paused) {
+        } else if (dijeda) {
             return "PAUSED";
+        } else {
+            return "READY";
         }
-        return "READY";
+    }
+
+    public boolean isBerjalan() {
+        return berjalan;
+    }
+
+    public boolean isDijeda() {
+        return dijeda;
+    }
+
+    public boolean isNol() {
+        return jam == 0 && menit == 0 && detik == 0 && centidetik == 0;
     }
 }

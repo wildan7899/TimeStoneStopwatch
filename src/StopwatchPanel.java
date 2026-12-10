@@ -1,18 +1,11 @@
-import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.GridLayout;
-import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -20,332 +13,197 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
 
-// Intermediate Container Class (JPanel) sekaligus Event Listener (ActionListener)
-public final class StopwatchPanel extends JPanel implements ActionListener {
+// Intermediate Container Class: JPanel
+public final class StopwatchPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    private static final int TIMER_DELAY_MS = 30;
-    private static final String CMD_TICK = "TICK";
-    private static final String CMD_START = "START";
-    private static final String CMD_PAUSE = "PAUSE";
-    private static final String CMD_RESUME = "RESUME";
-    private static final String CMD_RESET = "RESET";
-
-    // Palet warna Doctor Strange (obsidian, hijau emerald, emas)
-    private static final Color BG_OBSIDIAN = new Color(9, 13, 11);
-    private static final Color BG_BUTTON = new Color(18, 34, 27);
-    private static final Color BG_BUTTON_HOVER = new Color(25, 58, 43);
-    private static final Color BG_PRIMARY = new Color(16, 133, 88);
-    private static final Color BG_PRIMARY_HOVER = new Color(22, 163, 108);
-    private static final Color BG_DISABLED = new Color(22, 28, 25);
-
-    private static final Color EMERALD_GLOW = new Color(52, 211, 153);
-    private static final Color EMERALD_SOFT = new Color(16, 185, 129, 75);
-    private static final Color GOLD_ACCENT = new Color(212, 175, 55);
-    private static final Color GOLD_SOFT = new Color(212, 175, 55, 80);
-    private static final Color TEXT_MUTED = new Color(148, 163, 158);
-    private static final Color TEXT_DISABLED = new Color(82, 96, 90);
+    // Warna tema Doctor Strange (hitam, hijau emerald, emas)
+    private static final Color WARNA_HITAM = new Color(9, 13, 11);
+    private static final Color WARNA_KARTU = new Color(15, 32, 24);
+    private static final Color WARNA_HIJAU = new Color(16, 133, 88);
+    private static final Color WARNA_EMERALD = new Color(52, 211, 153);
+    private static final Color WARNA_EMAS = new Color(212, 175, 55);
+    private static final Color WARNA_TOMBOL_GELAP = new Color(20, 38, 30);
+    private static final Color WARNA_NONAKTIF = new Color(30, 38, 34);
+    private static final Color WARNA_ABU = new Color(148, 163, 158);
 
     private final transient Stopwatch stopwatch;
-    private final Timer uiTimer;
+    private final Timer timer;
 
     // Atomic Component Class: JLabel dan JButton
-    private final JLabel lblTime = new JLabel("00:00:00.00", SwingConstants.CENTER);
+    private final JLabel lblWaktu = new JLabel("00:00:00.00", SwingConstants.CENTER);
     private final JLabel lblStatus = new JLabel("READY", SwingConstants.CENTER);
-    private final JButton btnStart;
-    private final JButton btnPause;
-    private final JButton btnResume;
-    private final JButton btnReset;
-    private final MysticDialPanel dialPanel;
+    private final JButton btnStart = new JButton("Start");
+    private final JButton btnPause = new JButton("Pause");
+    private final JButton btnResume = new JButton("Resume");
+    private final JButton btnReset = new JButton("Reset");
 
     public StopwatchPanel(Stopwatch stopwatch) {
         this.stopwatch = stopwatch;
-        this.uiTimer = new Timer(TIMER_DELAY_MS, this);
-        this.uiTimer.setActionCommand(CMD_TICK);
 
-        // Layout Class: BorderLayout untuk membagi header, dial tengah, dan tombol bawah
-        setLayout(new BorderLayout(0, 8));
-        setBackground(BG_OBSIDIAN);
-        setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
+        // Timer berjalan setiap 10 ms (1/100 detik)
+        this.timer = new Timer(10, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                stopwatch.tambahWaktu();
+                lblWaktu.setText(stopwatch.getWaktuFormat());
+            }
+        });
 
-        btnStart = createControlButton("Start", CMD_START, true);
-        btnPause = createControlButton("Pause", CMD_PAUSE, false);
-        btnResume = createControlButton("Resume", CMD_RESUME, true);
-        btnReset = createControlButton("Reset", CMD_RESET, false);
+        // Layout Class 1: BorderLayout
+        setLayout(new BorderLayout(0, 16));
+        setBackground(WARNA_HITAM);
+        setBorder(BorderFactory.createEmptyBorder(24, 28, 24, 28));
 
-        dialPanel = new MysticDialPanel();
+        // Panel atas: judul dan subjudul (GridLayout)
+        JPanel panelHeader = new JPanel(new GridLayout(2, 1, 0, 4));
+        panelHeader.setOpaque(false);
 
-        add(buildHeaderPanel(), BorderLayout.NORTH);
-        add(dialPanel, BorderLayout.CENTER);
-        add(buildControlPanel(), BorderLayout.SOUTH);
+        JLabel lblJudul = new JLabel("TIME STONE", SwingConstants.CENTER);
+        lblJudul.setFont(new Font("Serif", Font.BOLD, 28));
+        lblJudul.setForeground(WARNA_EMAS);
 
-        refreshView();
-    }
+        JLabel lblSubjudul = new JLabel("Doctor Strange Stopwatch", SwingConstants.CENTER);
+        lblSubjudul.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        lblSubjudul.setForeground(WARNA_ABU);
 
-    private JPanel buildHeaderPanel() {
-        // Layout Class: GridLayout untuk menyusun judul dan subjudul
-        JPanel header = new JPanel(new GridLayout(2, 1, 0, 4));
-        header.setOpaque(false);
+        panelHeader.add(lblJudul);
+        panelHeader.add(lblSubjudul);
 
-        JLabel lblTitle = new JLabel("TIME STONE", SwingConstants.CENTER);
-        lblTitle.setFont(new Font("Serif", Font.BOLD, 24));
-        lblTitle.setForeground(GOLD_ACCENT);
+        // Panel tengah: kotak waktu dan status (GridLayout)
+        JPanel panelTengah = new JPanel(new GridLayout(2, 1, 0, 8));
+        panelTengah.setBackground(WARNA_KARTU);
+        panelTengah.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(WARNA_EMAS, 2),
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createEmptyBorder(6, 6, 6, 6),
+                        BorderFactory.createLineBorder(WARNA_EMERALD, 1)
+                )
+        ));
 
-        JLabel lblSubtitle = new JLabel("EYE OF AGAMOTTO CHRONOMETER", SwingConstants.CENTER);
-        lblSubtitle.setFont(new Font("SansSerif", Font.PLAIN, 11));
-        lblSubtitle.setForeground(TEXT_MUTED);
+        lblWaktu.setFont(new Font("Monospaced", Font.BOLD, 44));
+        lblWaktu.setForeground(Color.WHITE);
 
-        header.add(lblTitle);
-        header.add(lblSubtitle);
-        return header;
-    }
+        lblStatus.setFont(new Font("SansSerif", Font.BOLD, 14));
+        lblStatus.setForeground(WARNA_ABU);
 
-    private JPanel buildControlPanel() {
-        // Layout Class: FlowLayout memusatkan GridLayout 4 tombol di bagian bawah
-        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 8));
-        wrapper.setOpaque(false);
+        panelTengah.add(lblWaktu);
+        panelTengah.add(lblStatus);
 
-        JPanel buttonGrid = new JPanel(new GridLayout(1, 4, 12, 0));
-        buttonGrid.setOpaque(false);
-        buttonGrid.add(btnStart);
-        buttonGrid.add(btnPause);
-        buttonGrid.add(btnResume);
-        buttonGrid.add(btnReset);
+        // Panel bawah: tombol aksi (FlowLayout membungkus GridLayout)
+        JPanel panelBawah = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 6));
+        panelBawah.setOpaque(false);
 
-        wrapper.add(buttonGrid);
-        return wrapper;
-    }
+        JPanel panelTombol = new JPanel(new GridLayout(1, 4, 12, 0));
+        panelTombol.setOpaque(false);
 
-    private JButton createControlButton(String text, String command, boolean primary) {
-        JButton button = new JButton(text);
-        button.setActionCommand(command);
-        button.setFont(new Font("SansSerif", Font.BOLD, 13));
-        button.setFocusPainted(false);
-        button.setOpaque(true);
-        button.setPreferredSize(new Dimension(112, 38));
-        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        button.addActionListener(this);
-        button.addMouseListener(new ButtonHoverHandler(button, primary));
-        styleButton(button, primary, false);
-        return button;
-    }
+        aturGayaTombol(btnStart);
+        aturGayaTombol(btnPause);
+        aturGayaTombol(btnResume);
+        aturGayaTombol(btnReset);
 
-    private void styleButton(JButton button, boolean primary, boolean hovered) {
-        if (!button.isEnabled()) {
-            button.setBackground(BG_DISABLED);
-            button.setForeground(TEXT_DISABLED);
-            button.setBorder(BorderFactory.createLineBorder(new Color(40, 50, 46), 1));
-            return;
-        }
+        panelTombol.add(btnStart);
+        panelTombol.add(btnPause);
+        panelTombol.add(btnResume);
+        panelTombol.add(btnReset);
+        panelBawah.add(panelTombol);
 
-        if (primary) {
-            button.setBackground(hovered ? BG_PRIMARY_HOVER : BG_PRIMARY);
-            button.setForeground(Color.WHITE);
-            button.setBorder(BorderFactory.createLineBorder(EMERALD_GLOW, 1));
-        } else {
-            button.setBackground(hovered ? BG_BUTTON_HOVER : BG_BUTTON);
-            button.setForeground(GOLD_ACCENT);
-            button.setBorder(BorderFactory.createLineBorder(GOLD_ACCENT, 1));
-        }
-    }
-
-    // Event Listener: override actionPerformed dari interface ActionListener
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        String command = e.getActionCommand();
-        if (command == null) {
-            return;
-        }
-
-        switch (command) {
-            case CMD_TICK:
-                updateTimeDisplay();
-                break;
-            case CMD_START:
+        // Event Listener: ActionListener langsung pada setiap tombol
+        btnStart.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
                 stopwatch.start();
-                if (!uiTimer.isRunning()) {
-                    uiTimer.start();
+                if (!timer.isRunning()) {
+                    timer.start();
                 }
-                refreshView();
-                break;
-            case CMD_PAUSE:
+                perbaruiTampilan();
+            }
+        });
+
+        btnPause.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
                 stopwatch.pause();
-                uiTimer.stop();
-                refreshView();
-                break;
-            case CMD_RESUME:
+                timer.stop();
+                perbaruiTampilan();
+            }
+        });
+
+        btnResume.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
                 stopwatch.resume();
-                if (!uiTimer.isRunning()) {
-                    uiTimer.start();
+                if (!timer.isRunning()) {
+                    timer.start();
                 }
-                refreshView();
-                break;
-            case CMD_RESET:
-                uiTimer.stop();
+                perbaruiTampilan();
+            }
+        });
+
+        btnReset.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                timer.stop();
                 stopwatch.reset();
-                refreshView();
-                break;
-            default:
-                break;
-        }
+                perbaruiTampilan();
+            }
+        });
+
+        add(panelHeader, BorderLayout.NORTH);
+        add(panelTengah, BorderLayout.CENTER);
+        add(panelBawah, BorderLayout.SOUTH);
+
+        perbaruiTampilan();
     }
 
-    private void updateTimeDisplay() {
-        lblTime.setText(stopwatch.getFormattedTime());
-        dialPanel.repaint();
+    private void aturGayaTombol(JButton tombol) {
+        tombol.setFont(new Font("SansSerif", Font.BOLD, 13));
+        tombol.setFocusPainted(false);
+        tombol.setOpaque(true);
+        tombol.setPreferredSize(new Dimension(110, 38));
     }
 
-    public void refreshView() {
-        lblTime.setText(stopwatch.getFormattedTime());
-        lblStatus.setText(stopwatch.getStatusText());
-
-        if (stopwatch.isRunning()) {
-            lblStatus.setForeground(EMERALD_GLOW);
-        } else if (stopwatch.isPaused()) {
-            lblStatus.setForeground(GOLD_ACCENT);
+    private void perbaruiWarnaTombol(JButton tombol, boolean utama) {
+        if (!tombol.isEnabled()) {
+            tombol.setBackground(WARNA_NONAKTIF);
+            tombol.setForeground(WARNA_ABU);
+            tombol.setBorder(BorderFactory.createLineBorder(new Color(50, 60, 56), 1));
+        } else if (utama) {
+            tombol.setBackground(WARNA_HIJAU);
+            tombol.setForeground(Color.WHITE);
+            tombol.setBorder(BorderFactory.createLineBorder(WARNA_EMERALD, 1));
         } else {
-            lblStatus.setForeground(TEXT_MUTED);
-        }
-
-        boolean running = stopwatch.isRunning();
-        boolean paused = stopwatch.isPaused();
-        boolean hasElapsed = stopwatch.getElapsedNanos() > 0L;
-
-        btnStart.setEnabled(!running && !paused);
-        btnPause.setEnabled(running);
-        btnResume.setEnabled(paused);
-        btnReset.setEnabled(running || paused || hasElapsed);
-
-        styleButton(btnStart, true, false);
-        styleButton(btnPause, false, false);
-        styleButton(btnResume, true, false);
-        styleButton(btnReset, false, false);
-
-        dialPanel.repaint();
-    }
-
-    public void stopTimer() {
-        uiTimer.stop();
-    }
-
-    // Panel tengah untuk menggambar ornamen lingkaran mistis dengan Graphics2D
-    private final class MysticDialPanel extends JPanel {
-
-        private static final long serialVersionUID = 1L;
-
-        private MysticDialPanel() {
-            setLayout(new GridLayout(1, 1));
-            setOpaque(false);
-
-            JPanel centerText = new JPanel(new GridLayout(2, 1, 0, 6));
-            centerText.setOpaque(false);
-            centerText.setBorder(BorderFactory.createEmptyBorder(115, 20, 115, 20));
-
-            lblTime.setFont(new Font("Monospaced", Font.BOLD, 38));
-            lblTime.setForeground(Color.WHITE);
-
-            lblStatus.setFont(new Font("SansSerif", Font.BOLD, 12));
-            lblStatus.setForeground(TEXT_MUTED);
-
-            centerText.add(lblTime);
-            centerText.add(lblStatus);
-            add(centerText);
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-            Graphics2D g2 = (Graphics2D) g.create();
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-            int size = Math.min(getWidth(), getHeight()) - 28;
-            if (size < 160) {
-                g2.dispose();
-                return;
-            }
-
-            int cx = getWidth() / 2;
-            int cy = getHeight() / 2;
-            int radius = size / 2;
-
-            // Lingkaran dasar dan cincin emas luar
-            g2.setColor(new Color(12, 24, 19));
-            g2.fillOval(cx - radius, cy - radius, size, size);
-
-            g2.setStroke(new BasicStroke(2.2f));
-            g2.setColor(GOLD_ACCENT);
-            g2.drawOval(cx - radius, cy - radius, size, size);
-
-            // Dua persegi berotasi 45 derajat sebagai ornamen mandala
-            int innerSquareRadius = (int) (radius * 0.90);
-            g2.setStroke(new BasicStroke(1.0f));
-            g2.setColor(GOLD_SOFT);
-            drawRotatedSquare(g2, cx, cy, innerSquareRadius, 0);
-            drawRotatedSquare(g2, cx, cy, innerSquareRadius, Math.PI / 4.0);
-
-            // Cincin emerald dalam
-            int emeraldRadius = (int) (radius * 0.80);
-            g2.setStroke(new BasicStroke(2.0f));
-            g2.setColor(EMERALD_SOFT);
-            g2.drawOval(cx - emeraldRadius, cy - emeraldRadius, emeraldRadius * 2, emeraldRadius * 2);
-
-            // 12 tanda radial kronometer
-            g2.setStroke(new BasicStroke(1.5f));
-            g2.setColor(GOLD_ACCENT);
-            for (int i = 0; i < 12; i++) {
-                double angle = Math.toRadians(i * 30.0);
-                int x1 = cx + (int) (Math.cos(angle) * (radius - 4));
-                int y1 = cy + (int) (Math.sin(angle) * (radius - 4));
-                int x2 = cx + (int) (Math.cos(angle) * (radius - 13));
-                int y2 = cy + (int) (Math.sin(angle) * (radius - 13));
-                g2.drawLine(x1, y1, x2, y2);
-            }
-
-            // Busur progres emerald mengikuti detik berjalan (0-60 detik)
-            int sweepAngle = (int) Math.round(-stopwatch.getSecondProgress() * 360.0);
-            if (sweepAngle != 0) {
-                g2.setStroke(new BasicStroke(3.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-                g2.setColor(EMERALD_GLOW);
-                g2.drawArc(cx - emeraldRadius, cy - emeraldRadius,
-                        emeraldRadius * 2, emeraldRadius * 2, 90, sweepAngle);
-            }
-
-            g2.dispose();
-        }
-
-        private void drawRotatedSquare(Graphics2D g2, int cx, int cy, int r, double angleOffset) {
-            int[] xs = new int[4];
-            int[] ys = new int[4];
-            for (int i = 0; i < 4; i++) {
-                double angle = angleOffset + (i * Math.PI / 2.0);
-                xs[i] = cx + (int) Math.round(Math.cos(angle) * r);
-                ys[i] = cy + (int) Math.round(Math.sin(angle) * r);
-            }
-            g2.drawPolygon(xs, ys, 4);
+            tombol.setBackground(WARNA_TOMBOL_GELAP);
+            tombol.setForeground(WARNA_EMAS);
+            tombol.setBorder(BorderFactory.createLineBorder(WARNA_EMAS, 1));
         }
     }
 
-    // Efek hover tombol memakai MouseAdapter
-    private final class ButtonHoverHandler extends MouseAdapter {
-        private final JButton button;
-        private final boolean primary;
+    public void perbaruiTampilan() {
+        lblWaktu.setText(stopwatch.getWaktuFormat());
+        lblStatus.setText(stopwatch.getStatus());
 
-        private ButtonHoverHandler(JButton button, boolean primary) {
-            this.button = button;
-            this.primary = primary;
+        if (stopwatch.isBerjalan()) {
+            lblStatus.setForeground(WARNA_EMERALD);
+        } else if (stopwatch.isDijeda()) {
+            lblStatus.setForeground(WARNA_EMAS);
+        } else {
+            lblStatus.setForeground(WARNA_ABU);
         }
 
-        @Override
-        public void mouseEntered(MouseEvent e) {
-            if (button.isEnabled()) {
-                styleButton(button, primary, true);
-            }
-        }
+        btnStart.setEnabled(!stopwatch.isBerjalan() && !stopwatch.isDijeda());
+        btnPause.setEnabled(stopwatch.isBerjalan());
+        btnResume.setEnabled(stopwatch.isDijeda());
+        btnReset.setEnabled(stopwatch.isBerjalan() || stopwatch.isDijeda() || !stopwatch.isNol());
 
-        @Override
-        public void mouseExited(MouseEvent e) {
-            styleButton(button, primary, false);
-        }
+        perbaruiWarnaTombol(btnStart, true);
+        perbaruiWarnaTombol(btnPause, false);
+        perbaruiWarnaTombol(btnResume, true);
+        perbaruiWarnaTombol(btnReset, false);
+    }
+
+    public void hentikanTimer() {
+        timer.stop();
     }
 }

@@ -7,7 +7,7 @@ public class Main {
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (Exception ignored) {
-            // Pakai Look & Feel bawaan sistem jika gagal
+            // Gunakan tampilan default jika gagal
         }
 
         // Jalankan GUI di Event Dispatch Thread (EDT)

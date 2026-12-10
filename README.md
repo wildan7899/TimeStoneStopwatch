@@ -1,6 +1,6 @@
 # Time Stone — Doctor Strange Stopwatch (Java Swing)
 
-Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange** (terinspirasi dari **Time Stone** dan **Eye of Agamotto**). Menggunakan kombinasi warna hitam obsidian, hijau emerald, dan aksen emas dengan ornamen lingkaran mistis yang digambar menggunakan `Graphics2D`, serta penghitungan waktu presisi tinggi berbasis `System.nanoTime()`.
+Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange** (kombinasi warna hitam, hijau emerald, dan aksen emas). Dibangun dengan sintaks Java dasar dan konsep PBO yang mudah dipahami serta dijelaskan saat presentasi.
 
 Proyek ini dibuat untuk memenuhi tugas eksplorasi GUI mata kuliah **Pemrograman Berorientasi Objek (PBO)**.
 
@@ -18,12 +18,11 @@ Proyek ini dibuat untuk memenuhi tugas eksplorasi GUI mata kuliah **Pemrograman 
 ## 2. Fitur Aplikasi
 
 - **Start**: Memulai penghitungan waktu dari `00:00:00.00`.
-- **Pause**: Menghentikan sementara penghitungan waktu tanpa menghilangkan durasi berjalan.
-- **Resume**: Melanjutkan penghitungan waktu dari posisi terakhir saat dijeda.
+- **Pause**: Menghentikan sementara stopwatch tanpa mereset waktu.
+- **Resume**: Melanjutkan stopwatch dari waktu terakhir saat dijeda.
 - **Reset**: Mengembalikan waktu ke `00:00:00.00` dan status ke `READY`.
-- **Format Waktu Presisi (`HH:mm:ss.SS`)**: Dihitung menggunakan `System.nanoTime()` sehingga tidak terjadi akumulasi kesalahan interval timer, dengan pembaruan antarmuka non-blocking melalui `javax.swing.Timer`.
-- **Ornamen Lingkaran Mistis (`Graphics2D`)**: Cincin konsentris emas & emerald dengan 12 tanda kronometer, geometri mistis, dan busur progres detik berjalan.
-- **Indikator Status & Hover Tombol**: Menampilkan status (`READY`, `RUNNING`, `PAUSED`), mengatur state aktif/nonaktif tombol secara otomatis, serta efek hover sederhana.
+- **Format Waktu `HH:mm:ss.SS`**: Dihitung menggunakan variabel sederhana (`jam`, `menit`, `detik`, `centidetik`) yang diperbarui oleh `javax.swing.Timer` setiap 10 ms.
+- **Indikator Status**: Menampilkan status stopwatch (`READY`, `RUNNING`, `PAUSED`) dan otomatis mengatur tombol yang aktif/nonaktif.
 
 ---
 
@@ -34,8 +33,8 @@ TimeStoneStopwatch/
 ├── src/
 │   ├── Main.java               # Entry point aplikasi (SwingUtilities.invokeLater)
 │   ├── StopwatchFrame.java     # Top-level Container (JFrame) jendela utama
-│   ├── StopwatchPanel.java     # Tampilan GUI, ornamen Graphics2D, layout, dan ActionListener
-│   └── Stopwatch.java          # Logika penghitungan waktu berbasis System.nanoTime()
+│   ├── StopwatchPanel.java     # Tampilan GUI, layout, tombol, Timer, dan ActionListener
+│   └── Stopwatch.java          # Logika penghitungan waktu dan status stopwatch
 ├── docs/
 │   └── screenshot-app.png      # Screenshot asli aplikasi saat dijalankan
 ├── .gitignore
@@ -48,7 +47,7 @@ TimeStoneStopwatch/
 
 ### 4.1 Top-level Container Class
 - **Class**: `javax.swing.JFrame`
-- **Fungsi**: Menyediakan jendela utama aplikasi desktop beserta judul, ukuran minimum, dan penanganan penutupan jendela.
+- **Fungsi**: Jendela utama aplikasi yang menampung panel stopwatch, mengatur judul, ukuran minimum, dan menghentikan timer saat jendela ditutup.
 - **Lokasi File**: [`src/StopwatchFrame.java`](src/StopwatchFrame.java)
 - **Potongan Kode Aktual**:
 ```java
@@ -57,121 +56,100 @@ public final class StopwatchFrame extends JFrame {
         setTitle("Time Stone - Doctor Strange Stopwatch");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
-        setSize(620, 560);
-        setMinimumSize(new Dimension(540, 500));
+        setSize(580, 420);
+        setMinimumSize(new Dimension(520, 380));
         setLocationRelativeTo(null);
     }
 }
 ```
-- **Penerapan**: `StopwatchFrame` mewarisi `JFrame` sebagai jendela utama yang menampung `StopwatchPanel` dan memastikan `uiTimer` dihentikan ketika jendela ditutup.
+- **Penerapan**: `StopwatchFrame` mewarisi `JFrame` dan menempatkan `StopwatchPanel` pada bagian `BorderLayout.CENTER`.
 
 ---
 
 ### 4.2 Intermediate Container Class
 - **Class**: `javax.swing.JPanel`
-- **Fungsi**: Mengelompokkan komponen-komponen GUI (header judul, lingkaran dial tengah, dan bar tombol kontrol) agar tampilan modular dan terstruktur.
+- **Fungsi**: Mengelompokkan komponen-komponen GUI (header judul, panel waktu di tengah, dan panel tombol di bawah) agar tata letak rapi.
 - **Lokasi File**: [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
-public final class StopwatchPanel extends JPanel implements ActionListener {
-    // ...
-    private JPanel buildHeaderPanel() {
-        JPanel header = new JPanel(new GridLayout(2, 1, 0, 4));
-        header.setOpaque(false);
-        // ...
-        return header;
-    }
-}
+JPanel panelTengah = new JPanel(new GridLayout(2, 1, 0, 8));
+panelTengah.setBackground(WARNA_KARTU);
+panelTengah.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createLineBorder(WARNA_EMAS, 2),
+        BorderFactory.createCompoundBorder(
+                BorderFactory.createEmptyBorder(6, 6, 6, 6),
+                BorderFactory.createLineBorder(WARNA_EMERALD, 1)
+        )
+));
 ```
-- **Penerapan**: `StopwatchPanel`, `MysticDialPanel`, `header`, `wrapper`, dan `buttonGrid` semuanya berbasis `JPanel` untuk memisahkan area judul, tampilan lingkaran Time Stone, dan panel tombol bawah.
+- **Penerapan**: `StopwatchPanel`, `panelHeader`, `panelTengah`, `panelBawah`, dan `panelTombol` semuanya menggunakan `JPanel` standar Java Swing.
 
 ---
 
 ### 4.3 Atomic Component Class
 - **Class**: `javax.swing.JLabel` dan `javax.swing.JButton`
-- **Fungsi**: `JLabel` menampilkan teks judul, angka stopwatch `HH:mm:ss.SS`, dan indikator status; `JButton` menerima interaksi klik pengguna untuk mengontrol stopwatch.
+- **Fungsi**: `JLabel` menampilkan judul, subjudul, angka waktu `HH:mm:ss.SS`, dan status; `JButton` menerima klik pengguna untuk mengontrol stopwatch.
 - **Lokasi File**: [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
-private final JLabel lblTime = new JLabel("00:00:00.00", SwingConstants.CENTER);
+private final JLabel lblWaktu = new JLabel("00:00:00.00", SwingConstants.CENTER);
 private final JLabel lblStatus = new JLabel("READY", SwingConstants.CENTER);
-
-btnStart = createControlButton("Start", CMD_START, true);
-btnPause = createControlButton("Pause", CMD_PAUSE, false);
-btnResume = createControlButton("Resume", CMD_RESUME, true);
-btnReset = createControlButton("Reset", CMD_RESET, false);
+private final JButton btnStart = new JButton("Start");
+private final JButton btnPause = new JButton("Pause");
+private final JButton btnResume = new JButton("Resume");
+private final JButton btnReset = new JButton("Reset");
 ```
-- **Penerapan**: `lblTime` dan `lblStatus` ditampilkan di tengah lingkaran mistis, sedangkan empat `JButton` (`Start`, `Pause`, `Resume`, `Reset`) mengendalikan state stopwatch dengan perubahan warna aktif/nonaktif dan efek hover.
+- **Penerapan**: `lblWaktu` dan `lblStatus` berada di tengah kotak berbingkai emas-emerald, sedangkan 4 `JButton` (`Start`, `Pause`, `Resume`, `Reset`) mengendalikan state stopwatch.
 
 ---
 
 ### 4.4 Layout Classes
 - **Class**: `java.awt.BorderLayout`, `java.awt.GridLayout`, dan `java.awt.FlowLayout`
-- **Fungsi**: Mengatur tata letak komponen secara otomatis tanpa absolute positioning agar tetap proporsional saat jendela diubah ukurannya.
+- **Fungsi**: Menata posisi komponen secara otomatis tanpa koordinat manual agar tetap rapi ketika ukuran jendela diubah.
 - **Lokasi File**: [`src/StopwatchFrame.java`](src/StopwatchFrame.java) dan [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
 // BorderLayout pada StopwatchPanel
-setLayout(new BorderLayout(0, 8));
-add(buildHeaderPanel(), BorderLayout.NORTH);
-add(dialPanel, BorderLayout.CENTER);
-add(buildControlPanel(), BorderLayout.SOUTH);
+setLayout(new BorderLayout(0, 16));
+add(panelHeader, BorderLayout.NORTH);
+add(panelTengah, BorderLayout.CENTER);
+add(panelBawah, BorderLayout.SOUTH);
 
-// FlowLayout + GridLayout pada panel tombol kontrol
-JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 8));
-JPanel buttonGrid = new JPanel(new GridLayout(1, 4, 12, 0));
+// FlowLayout membungkus GridLayout 4 tombol
+JPanel panelBawah = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 6));
+JPanel panelTombol = new JPanel(new GridLayout(1, 4, 12, 0));
 ```
-- **Penerapan**: `BorderLayout` menempatkan header (`NORTH`), dial lingkaran (`CENTER`), dan tombol kontrol (`SOUTH`); `GridLayout` menata 2 baris header, 2 baris teks tengah, serta 4 tombol berukuran seragam; `FlowLayout` memusatkan grup tombol di bagian bawah.
+- **Penerapan**: `BorderLayout` membagi panel atas, tengah, dan bawah; `GridLayout` menata 2 baris teks dan 4 tombol dengan ukuran seragam; `FlowLayout` memusatkan barisan tombol di bagian bawah.
 
 ---
 
 ### 4.5 Event Listener
 - **Interface**: `java.awt.event.ActionListener` dengan override eksplisit `@Override public void actionPerformed(ActionEvent e)`
-- **Fungsi**: Menangani seluruh klik tombol kontrol (`Start`, `Pause`, `Resume`, `Reset`) dan detak `javax.swing.Timer` untuk memperbarui angka waktu dan busur progres secara real-time.
+- **Fungsi**: Menangani klik pada setiap tombol (`Start`, `Pause`, `Resume`, `Reset`) serta detak `javax.swing.Timer` untuk memperbarui waktu.
 - **Lokasi File**: [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
-@Override
-public void actionPerformed(ActionEvent e) {
-    String command = e.getActionCommand();
-    if (command == null) {
-        return;
+btnStart.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        stopwatch.start();
+        if (!timer.isRunning()) {
+            timer.start();
+        }
+        perbaruiTampilan();
     }
+});
 
-    switch (command) {
-        case CMD_TICK:
-            updateTimeDisplay();
-            break;
-        case CMD_START:
-            stopwatch.start();
-            if (!uiTimer.isRunning()) {
-                uiTimer.start();
-            }
-            refreshView();
-            break;
-        case CMD_PAUSE:
-            stopwatch.pause();
-            uiTimer.stop();
-            refreshView();
-            break;
-        case CMD_RESUME:
-            stopwatch.resume();
-            if (!uiTimer.isRunning()) {
-                uiTimer.start();
-            }
-            refreshView();
-            break;
-        case CMD_RESET:
-            uiTimer.stop();
-            stopwatch.reset();
-            refreshView();
-            break;
-        default:
-            break;
+btnPause.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        stopwatch.pause();
+        timer.stop();
+        perbaruiTampilan();
     }
-}
+});
 ```
-- **Penerapan**: Satu instance `javax.swing.Timer` dan keempat tombol mendaftarkan `StopwatchPanel` sebagai `ActionListener`, memastikan tidak ada timer ganda dan seluruh perubahan state terpusat pada `actionPerformed()`.
+- **Penerapan**: Setiap tombol memiliki `ActionListener` dengan `@Override actionPerformed(ActionEvent e)` secara langsung (tanpa lambda), sehingga alur event mudah dibaca dan dijelaskan.
 
 ---
 
