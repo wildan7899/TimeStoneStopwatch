@@ -52,9 +52,9 @@ TimeStoneStopwatch/
 - **Lokasi File**: [`src/StopwatchFrame.java`](src/StopwatchFrame.java)
 - **Potongan Kode Aktual**:
 ```java
-public class StopwatchFrame extends JFrame {
+public final class StopwatchFrame extends JFrame {
     public StopwatchFrame(Stopwatch stopwatch) {
-        setTitle("Time Stone — Doctor Strange Stopwatch");
+        setTitle("Time Stone - Doctor Strange Stopwatch");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         setSize(620, 560);
@@ -73,7 +73,7 @@ public class StopwatchFrame extends JFrame {
 - **Lokasi File**: [`src/StopwatchPanel.java`](src/StopwatchPanel.java)
 - **Potongan Kode Aktual**:
 ```java
-public class StopwatchPanel extends JPanel implements ActionListener {
+public final class StopwatchPanel extends JPanel implements ActionListener {
     // ...
     private JPanel buildHeaderPanel() {
         JPanel header = new JPanel(new GridLayout(2, 1, 0, 4));

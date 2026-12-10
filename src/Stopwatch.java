@@ -1,8 +1,5 @@
-/**
- * Logika inti penghitungan waktu stopwatch menggunakan System.nanoTime()
- * agar durasi tetap akurat dan tidak terakumulasi kesalahan interval Timer.
- */
-public class Stopwatch {
+// Logika stopwatch memakai System.nanoTime() agar waktu tetap akurat
+public final class Stopwatch {
 
     private static final long NANOS_PER_MILLI = 1_000_000L;
     private static final long MILLIS_PER_MINUTE = 60_000L;
@@ -16,7 +13,6 @@ public class Stopwatch {
         reset();
     }
 
-    /** Memulai stopwatch dari nol jika belum berjalan dan tidak sedang dijeda. */
     public void start() {
         if (running || paused) {
             return;
@@ -27,7 +23,6 @@ public class Stopwatch {
         paused = false;
     }
 
-    /** Menghentikan sementara stopwatch dan menyimpan durasi yang telah berjalan. */
     public void pause() {
         if (!running) {
             return;
@@ -37,7 +32,6 @@ public class Stopwatch {
         paused = true;
     }
 
-    /** Melanjutkan stopwatch dari durasi terakhir saat dijeda. */
     public void resume() {
         if (running || !paused) {
             return;
@@ -47,15 +41,13 @@ public class Stopwatch {
         paused = false;
     }
 
-    /** Mengembalikan stopwatch ke kondisi awal (00:00:00.00). */
-    public final void reset() {
+    public void reset() {
         startTimeNanos = 0L;
         accumulatedNanos = 0L;
         running = false;
         paused = false;
     }
 
-    /** Mengembalikan total durasi yang telah berlalu dalam satuan nanodetik. */
     public long getElapsedNanos() {
         if (running) {
             return accumulatedNanos + (System.nanoTime() - startTimeNanos);
@@ -63,7 +55,7 @@ public class Stopwatch {
         return accumulatedNanos;
     }
 
-    /** Mengembalikan format waktu HH:mm:ss.SS. */
+    // Format tampilan waktu HH:mm:ss.SS
     public String getFormattedTime() {
         long totalMillis = getElapsedNanos() / NANOS_PER_MILLI;
         long centiseconds = (totalMillis / 10L) % 100L;
@@ -73,7 +65,7 @@ public class Stopwatch {
         return String.format("%02d:%02d:%02d.%02d", hours, minutes, seconds, centiseconds);
     }
 
-    /** Mengembalikan progres detik dalam rentang 0.0 hingga 1.0 untuk busur lingkaran. */
+    // Progres detik 0.0 - 1.0 untuk panjang busur lingkaran
     public double getSecondProgress() {
         long totalMillis = getElapsedNanos() / NANOS_PER_MILLI;
         return (totalMillis % MILLIS_PER_MINUTE) / (double) MILLIS_PER_MINUTE;

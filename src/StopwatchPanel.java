@@ -20,12 +20,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
 
-/**
- * Intermediate Container (JPanel) utama untuk Time Stone Stopwatch.
- * Menggabungkan BorderLayout, GridLayout, FlowLayout, Graphics2D untuk ornamen
- * lingkaran mistis, serta ActionListener dengan override actionPerformed().
- */
-public class StopwatchPanel extends JPanel implements ActionListener {
+// Intermediate Container Class (JPanel) sekaligus Event Listener (ActionListener)
+public final class StopwatchPanel extends JPanel implements ActionListener {
+
+    private static final long serialVersionUID = 1L;
 
     private static final int TIMER_DELAY_MS = 30;
     private static final String CMD_TICK = "TICK";
@@ -34,7 +32,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
     private static final String CMD_RESUME = "RESUME";
     private static final String CMD_RESET = "RESET";
 
-    // Palet warna Doctor Strange: obsidian, hijau emerald, dan aksen emas.
+    // Palet warna Doctor Strange (obsidian, hijau emerald, emas)
     private static final Color BG_OBSIDIAN = new Color(9, 13, 11);
     private static final Color BG_BUTTON = new Color(18, 34, 27);
     private static final Color BG_BUTTON_HOVER = new Color(25, 58, 43);
@@ -49,12 +47,12 @@ public class StopwatchPanel extends JPanel implements ActionListener {
     private static final Color TEXT_MUTED = new Color(148, 163, 158);
     private static final Color TEXT_DISABLED = new Color(82, 96, 90);
 
-    private final Stopwatch stopwatch;
+    private final transient Stopwatch stopwatch;
     private final Timer uiTimer;
 
+    // Atomic Component Class: JLabel dan JButton
     private final JLabel lblTime = new JLabel("00:00:00.00", SwingConstants.CENTER);
     private final JLabel lblStatus = new JLabel("READY", SwingConstants.CENTER);
-
     private final JButton btnStart;
     private final JButton btnPause;
     private final JButton btnResume;
@@ -66,7 +64,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
         this.uiTimer = new Timer(TIMER_DELAY_MS, this);
         this.uiTimer.setActionCommand(CMD_TICK);
 
-        // Layout Class 1: BorderLayout sebagai kerangka utama panel.
+        // Layout Class: BorderLayout untuk membagi header, dial tengah, dan tombol bawah
         setLayout(new BorderLayout(0, 8));
         setBackground(BG_OBSIDIAN);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
@@ -86,7 +84,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
     }
 
     private JPanel buildHeaderPanel() {
-        // Layout Class 2: GridLayout (2 baris x 1 kolom) untuk judul dan subjudul.
+        // Layout Class: GridLayout untuk menyusun judul dan subjudul
         JPanel header = new JPanel(new GridLayout(2, 1, 0, 4));
         header.setOpaque(false);
 
@@ -104,7 +102,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
     }
 
     private JPanel buildControlPanel() {
-        // Layout Class 3: FlowLayout membungkus GridLayout 4 tombol agar terpusat rapi.
+        // Layout Class: FlowLayout memusatkan GridLayout 4 tombol di bagian bawah
         JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 8));
         wrapper.setOpaque(false);
 
@@ -152,7 +150,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
         }
     }
 
-    /** Event Method Override eksplisit dari interface ActionListener. */
+    // Event Listener: override actionPerformed dari interface ActionListener
     @Override
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
@@ -198,7 +196,6 @@ public class StopwatchPanel extends JPanel implements ActionListener {
         dialPanel.repaint();
     }
 
-    /** Menyinkronkan angka waktu, indikator status, dan state tombol. */
     public void refreshView() {
         lblTime.setText(stopwatch.getFormattedTime());
         lblStatus.setText(stopwatch.getStatusText());
@@ -228,16 +225,14 @@ public class StopwatchPanel extends JPanel implements ActionListener {
         dialPanel.repaint();
     }
 
-    /** Menghentikan timer dengan aman saat jendela ditutup. */
     public void stopTimer() {
         uiTimer.stop();
     }
 
-    /**
-     * Panel tengah yang menggambar ornamen lingkaran mistis Time Stone
-     * menggunakan Graphics2D di belakang angka stopwatch.
-     */
-    private class MysticDialPanel extends JPanel {
+    // Panel tengah untuk menggambar ornamen lingkaran mistis dengan Graphics2D
+    private final class MysticDialPanel extends JPanel {
+
+        private static final long serialVersionUID = 1L;
 
         private MysticDialPanel() {
             setLayout(new GridLayout(1, 1));
@@ -274,7 +269,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
             int cy = getHeight() / 2;
             int radius = size / 2;
 
-            // Lingkaran dasar gelap dan aksen emas luar (Eye of Agamotto).
+            // Lingkaran dasar dan cincin emas luar
             g2.setColor(new Color(12, 24, 19));
             g2.fillOval(cx - radius, cy - radius, size, size);
 
@@ -282,20 +277,20 @@ public class StopwatchPanel extends JPanel implements ActionListener {
             g2.setColor(GOLD_ACCENT);
             g2.drawOval(cx - radius, cy - radius, size, size);
 
-            // Ornamen geometris mistis (2 persegi berotasi 45 derajat) di dalam cincin.
+            // Dua persegi berotasi 45 derajat sebagai ornamen mandala
             int innerSquareRadius = (int) (radius * 0.90);
             g2.setStroke(new BasicStroke(1.0f));
             g2.setColor(GOLD_SOFT);
             drawRotatedSquare(g2, cx, cy, innerSquareRadius, 0);
             drawRotatedSquare(g2, cx, cy, innerSquareRadius, Math.PI / 4.0);
 
-            // Cincin emerald bagian dalam.
+            // Cincin emerald dalam
             int emeraldRadius = (int) (radius * 0.80);
             g2.setStroke(new BasicStroke(2.0f));
             g2.setColor(EMERALD_SOFT);
             g2.drawOval(cx - emeraldRadius, cy - emeraldRadius, emeraldRadius * 2, emeraldRadius * 2);
 
-            // 12 tanda radial kronometer.
+            // 12 tanda radial kronometer
             g2.setStroke(new BasicStroke(1.5f));
             g2.setColor(GOLD_ACCENT);
             for (int i = 0; i < 12; i++) {
@@ -307,7 +302,7 @@ public class StopwatchPanel extends JPanel implements ActionListener {
                 g2.drawLine(x1, y1, x2, y2);
             }
 
-            // Busur progres emerald mengikuti detik berjalan (0-60 detik).
+            // Busur progres emerald mengikuti detik berjalan (0-60 detik)
             int sweepAngle = (int) Math.round(-stopwatch.getSecondProgress() * 360.0);
             if (sweepAngle != 0) {
                 g2.setStroke(new BasicStroke(3.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -331,8 +326,8 @@ public class StopwatchPanel extends JPanel implements ActionListener {
         }
     }
 
-    /** Efek hover sederhana pada tombol kontrol. */
-    private class ButtonHoverHandler extends MouseAdapter {
+    // Efek hover tombol memakai MouseAdapter
+    private final class ButtonHoverHandler extends MouseAdapter {
         private final JButton button;
         private final boolean primary;
 
