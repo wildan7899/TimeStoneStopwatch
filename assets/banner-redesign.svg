@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-labelledby="title desc">
+<title id="title">Time Stone — Doctor Strange Stopwatch</title><desc id="desc">Java Swing stopwatch with animated emerald Time Stone and golden mystic rings.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071a13"/><stop offset=".48" stop-color="#090f10"/><stop offset="1" stop-color="#111510"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#24ee9c" stop-opacity=".36"/><stop offset=".5" stop-color="#0f8057" stop-opacity=".15"/><stop offset="1" stop-color="#0b1710" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#92703a"/><stop offset=".48" stop-color="#f7d98a"/><stop offset="1" stop-color="#ad8041"/></linearGradient>
+ <linearGradient id="gem" x2="1" y2="1"><stop stop-color="#c7ffda"/><stop offset=".38" stop-color="#35e89b"/><stop offset="1" stop-color="#08794c"/></linearGradient>
+ <clipPath id="clip"><rect width="1000" height="260" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="1000" height="260" fill="url(#bg)"/>
+<circle cx="166" cy="130" r="200" fill="url(#aura)"/>
+<g opacity=".16" fill="none" stroke="#c5a367"><path d="M0 34H85L107 12H290 M0 226H85L107 248H290 M1000 34H930L908 12H840 M1000 226H930L908 248H840"/><circle cx="166" cy="130" r="117"/><circle cx="166" cy="130" r="111"/></g>
+<g transform="translate(166 130)">
+ <circle r="103" fill="url(#aura)"><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></circle>
+ <g fill="none" stroke="url(#gold)">
+ <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+ <circle r="99" stroke-width="1.4" stroke-dasharray="35 9 3 9"/><circle r="91" stroke-width=".8" opacity=".7"/>
+ <path d="M0 -91L79 -45L79 45L0 91L-79 45L-79 -45Z M0 91L79 -45H-79Z M0 -91L79 45H-79Z" opacity=".65"/>
+ <path d="M0 -105v12 M105 0h-12 M0 105v-12 M-105 0h12" stroke-width="2.5"/>
+ </g>
+ <g stroke="#4ce6a4" fill="none"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/><circle r="67" stroke-dasharray="44 12 4 12" stroke-width="1.8"/><circle r="60" opacity=".4"/><path d="M0 -62L62 0L0 62L-62 0Z M-44 -44H44V44H-44Z" opacity=".55"/></g>
+ <path d="M-51 0Q0 -48 51 0Q0 48 -51 0Z" fill="#10291c" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M0 -35L25 -12L20 20L0 36L-20 20L-25 -12Z" fill="url(#gem)" stroke="#baffd8" stroke-width="1.5"/>
+ <path d="M0 -35L0 36L25 -12L-20 20L-25 -12L20 20Z" fill="none" stroke="#d4ffe3" stroke-opacity=".55"/>
+ <circle r="12" fill="#aaffc9" opacity=".22"><animate attributeName="opacity" values=".1;.55;.1" dur="3s" repeatCount="indefinite"/></circle>
+</g>
+<path d="M303 42V218" stroke="#bc9a59" stroke-opacity=".35"/>
+<text x="339" y="52" fill="#a8b9ac" font-family="Arial,sans-serif" font-size="11" letter-spacing="4">SANCTUM SANCTORUM  /  PBO PROJECT</text>
+<text x="335" y="113" fill="url(#gold)" font-family="Georgia,serif" font-size="65" font-weight="bold" letter-spacing="4">TIME STONE</text>
+<text x="339" y="143" fill="#54e3a0" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">DOCTOR STRANGE STOPWATCH</text>
+<path d="M339 162H944" stroke="url(#gold)" opacity=".45"/>
+<text x="339" y="188" fill="#d5dfd8" font-family="Arial,sans-serif" font-size="15">Eksplorasi GUI dengan Java Swing</text>
+<g font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5" fill="#a6c8b5"><text x="339" y="220">START</text><circle cx="410" cy="216" r="2" fill="#c6a56a"/><text x="427" y="220">PAUSE</text><circle cx="501" cy="216" r="2" fill="#c6a56a"/><text x="518" y="220">RESUME</text><circle cx="604" cy="216" r="2" fill="#c6a56a"/><text x="621" y="220">RESET</text></g>
+<rect x="1" y="1" width="998" height="258" rx="17" fill="none" stroke="url(#gold)" stroke-opacity=".75" stroke-width="1.5"/>
+</g></svg>
