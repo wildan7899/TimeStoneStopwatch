@@ -42,7 +42,7 @@ public final class Stopwatch {
         dijeda = false;
     }
 
-    // Menambah waktu setiap kali Timer berdetak (tiap 10 milidetik)
+    // Menambah waktu setiap kali timer berdetak (tiap 10 milidetik)
     public void tambahWaktu() {
         if (!berjalan) {
             return;
