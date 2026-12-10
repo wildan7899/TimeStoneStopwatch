@@ -13,18 +13,12 @@ Aplikasi stopwatch desktop sederhana yang dibuat menggunakan **Java Swing** untu
 | **Kelas** | 3D |
 | **Mata Kuliah** | Pemrograman Berorientasi Objek (PBO) |
 
-## Demo dan Screenshot
+## Demo Program / Tampilan Program
 
 Preview saat tombol **Start**, **Pause**, **Resume**, dan **Reset** digunakan:
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo Time Stone Stopwatch" width="540" />
-</p>
-
-Screenshot statis saat stopwatch sedang berjalan:
-
-<p align="center">
-  <img src="assets/screenshot.png" alt="Screenshot Time Stone Stopwatch" width="540" />
 </p>
 
 ## Fitur
@@ -33,7 +27,7 @@ Screenshot statis saat stopwatch sedang berjalan:
 - **Pause**: menjeda stopwatch sementara.
 - **Resume**: melanjutkan stopwatch dari waktu terakhir.
 - **Reset**: mengembalikan waktu ke nol dan status ke `READY`.
-- **Status dan Format Waktu**: menampilkan waktu `HH:mm:ss.SS` serta status `READY`, `RUNNING`, atau `PAUSED` secara otomatis.
+- **Status dan Format Waktu**: menampilkan waktu `01:02:03:04` serta status `READY`, `RUNNING`, atau `PAUSED` secara otomatis.
 
 ## Lima Komponen Utama GUI
 
