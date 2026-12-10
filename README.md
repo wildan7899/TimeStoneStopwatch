@@ -1,71 +1,68 @@
-<div align="center">
-
-<img src="docs/header-banner.svg" alt="Time Stone - Doctor Strange Stopwatch Banner" width="100%" />
-
-<br />
-
-![Java](https://img.shields.io/badge/Java-Swing_GUI-10B981?style=for-the-badge&logo=openjdk&logoColor=white)
-![PBO](https://img.shields.io/badge/Mata_Kuliah-PBO_3D-D4AF37?style=for-the-badge&logoColor=black)
-![Dependencies](https://img.shields.io/badge/Library-JDK_Standar-0F2018?style=for-the-badge)
-![Status](https://img.shields.io/badge/Build-0_Warning-34D399?style=for-the-badge)
-
-<p>
-  <b>Aplikasi desktop stopwatch sederhana berbasis Java Swing dengan tema Doctor Strange</b><br/>
-  Menggunakan kombinasi warna hitam obsidian, hijau emerald, dan aksen emas dengan sintaks Java dasar yang mudah dipahami.
+<p align="center">
+  <img src="assets/banner.svg" alt="Time Stone - Doctor Strange Stopwatch" width="100%" />
 </p>
 
-</div>
+# Time Stone — Doctor Strange Stopwatch
 
-<img src="docs/divider.svg" width="100%" alt="" />
+Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange** (kombinasi warna hitam, hijau emerald, dan aksen emas). Aplikasi ini dibuat menggunakan sintaks Java dasar dan konsep Pemrograman Berorientasi Objek (PBO) yang mudah dipahami serta dijelaskan saat presentasi.
+
+---
 
 ## Identitas Mahasiswa
 
-| Informasi | Detail |
+| Informasi | Keterangan |
 | :--- | :--- |
 | **Nama** | Wildan Afandika |
-| **NIM** | `F1D02510141` |
+| **NIM** | F1D02510141 |
 | **Kelas** | 3D |
 | **Mata Kuliah** | Pemrograman Berorientasi Objek (PBO) |
 
-<img src="docs/divider.svg" width="100%" alt="" />
+---
 
-## Tampilan Aplikasi (Screenshot Asli)
+## Demo Aplikasi (Animated Preview)
 
-<div align="center">
-  <img src="docs/screenshot-app.png" alt="Screenshot Time Stone Stopwatch" width="600" />
-  <br />
-  <sub><i>Tampilan aktual aplikasi Time Stone — Doctor Strange Stopwatch saat berjalan (status RUNNING).</i></sub>
-</div>
+Rekaman langsung dari aplikasi Java Swing saat dijalankan: kondisi awal (`READY`), menekan **Start**, stopwatch berjalan (`RUNNING`), menekan **Pause** (`PAUSED`), menekan **Resume**, lalu menekan **Reset** kembali ke `00:00:00.00`.
 
-<img src="docs/divider.svg" width="100%" alt="" />
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo Animasi Time Stone Stopwatch" width="560" />
+</p>
+
+---
+
+## Screenshot Statis
+
+Dokumentasi tampilan statis aplikasi saat stopwatch sedang berjalan:
+
+<p align="center">
+  <img src="assets/screenshot.png" alt="Screenshot Statis Time Stone Stopwatch" width="560" />
+</p>
+
+---
 
 ## Fitur Utama
 
-- **Start** — memulai penghitungan waktu dari `00:00:00.00`.
-- **Pause** — menghentikan sementara stopwatch tanpa mereset angka.
-- **Resume** — melanjutkan stopwatch dari waktu terakhir saat dijeda.
-- **Reset** — mengembalikan waktu ke `00:00:00.00` dan status ke `READY`.
-- **Format `HH:mm:ss.SS`** — dihitung lewat variabel dasar (`jam`, `menit`, `detik`, `seperseratusDetik`) yang diperbarui oleh `javax.swing.Timer` tiap 10 ms.
-- **Indikator Status Otomatis** — menampilkan `READY`, `RUNNING`, atau `PAUSED` dan mengatur tombol aktif/nonaktif secara otomatis.
+- **Start**: Memulai penghitungan waktu dari `00:00:00.00`.
+- **Pause**: Menghentikan sementara stopwatch tanpa mereset angka.
+- **Resume**: Melanjutkan stopwatch dari waktu terakhir saat dijeda.
+- **Reset**: Mengembalikan waktu ke `00:00:00.00` dan status ke `READY`.
+- **Format `HH:mm:ss.SS`**: Menggunakan variabel sederhana (`jam`, `menit`, `detik`, `seperseratusDetik`) yang diperbarui oleh `javax.swing.Timer` setiap 10 milidetik.
+- **Indikator Status**: Menampilkan status `READY`, `RUNNING`, atau `PAUSED` dan mengatur tombol aktif/nonaktif secara otomatis.
 
-<img src="docs/divider.svg" width="100%" alt="" />
+---
 
-## Lima Komponen Utama GUI (Class & Interface)
+## Lima Komponen Utama GUI yang Digunakan
 
-Ringkasan 5 komponen utama Java Swing yang diterapkan pada proyek ini:
-
-| No | Kategori Komponen | Class / Interface | File Implementasi |
+| No | Kategori Komponen | Class / Interface | Lokasi File |
 | :---: | :--- | :--- | :--- |
-| 1 | **Top-level Container Class** | `JFrame` | [`src/StopwatchFrame.java`](src/StopwatchFrame.java) |
-| 2 | **Intermediate Container Class** | `JPanel` | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
-| 3 | **Atomic Component Class** | `JLabel`, `JButton` | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
-| 4 | **Layout Classes** | `BorderLayout`, `GridLayout`, `FlowLayout` | [`src/StopwatchFrame.java`](src/StopwatchFrame.java), [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
-| 5 | **Event Listener** | `ActionListener` (`@Override actionPerformed`) | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
+| 1 | Top-level Container Class | `JFrame` | [`src/StopwatchFrame.java`](src/StopwatchFrame.java) |
+| 2 | Intermediate Container Class | `JPanel` | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
+| 3 | Atomic Component Class | `JLabel`, `JButton` | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
+| 4 | Layout Classes | `BorderLayout`, `GridLayout`, `FlowLayout` | [`src/StopwatchFrame.java`](src/StopwatchFrame.java), [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
+| 5 | Event Listener | `ActionListener` (`@Override actionPerformed`) | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
 
-<details open>
-<summary><b>1. Top-level Container Class — <code>javax.swing.JFrame</code></b></summary>
+### 1. Top-level Container Class (`javax.swing.JFrame`)
 
-`StopwatchFrame` mewarisi `JFrame` sebagai jendela utama aplikasi yang menampung `StopwatchPanel`, mengatur ukuran minimum, posisi tengah layar, serta menghentikan timer saat jendela ditutup.
+`StopwatchFrame` mewarisi `JFrame` sebagai jendela utama aplikasi yang menampung `StopwatchPanel`, mengatur ukuran jendela, posisi tengah layar, serta menghentikan timer saat jendela ditutup.
 
 ```java
 // src/StopwatchFrame.java
@@ -80,12 +77,10 @@ public final class StopwatchFrame extends JFrame {
     }
 }
 ```
-</details>
 
-<details>
-<summary><b>2. Intermediate Container Class — <code>javax.swing.JPanel</code></b></summary>
+### 2. Intermediate Container Class (`javax.swing.JPanel`)
 
-`StopwatchPanel`, `panelAtas`, `panelTengah`, `panelBawah`, dan `panelTombol` menggunakan `JPanel` untuk mengelompokkan komponen header, kotak waktu berbingkai emas-emerald, serta panel tombol bawah.
+`StopwatchPanel`, `panelAtas`, `panelTengah`, `panelBawah`, dan `panelTombol` menggunakan `JPanel` untuk mengelompokkan judul, kotak waktu berbingkai emas-emerald, serta panel tombol di bagian bawah.
 
 ```java
 // src/StopwatchPanel.java
@@ -98,12 +93,10 @@ Border jarakGaris = BorderFactory.createEmptyBorder(6, 6, 6, 6);
 Border bingkaiDalam = BorderFactory.createCompoundBorder(jarakGaris, garisHijau);
 panelTengah.setBorder(BorderFactory.createCompoundBorder(garisEmas, bingkaiDalam));
 ```
-</details>
 
-<details>
-<summary><b>3. Atomic Component Class — <code>JLabel</code> &amp; <code>JButton</code></b></summary>
+### 3. Atomic Component Class (`javax.swing.JLabel` dan `javax.swing.JButton`)
 
-`JLabel` (`labelWaktu`, `labelStatus`, `labelJudul`, `labelSubjudul`) menampilkan teks waktu dan status, sedangkan `JButton` (`tombolStart`, `tombolPause`, `tombolResume`, `tombolReset`) menerima klik pengguna.
+`JLabel` menampilkan teks judul, angka stopwatch, dan status; `JButton` menerima klik pengguna untuk mengontrol stopwatch.
 
 ```java
 // src/StopwatchPanel.java
@@ -114,12 +107,10 @@ private final JButton tombolPause = new JButton("Pause");
 private final JButton tombolResume = new JButton("Resume");
 private final JButton tombolReset = new JButton("Reset");
 ```
-</details>
 
-<details>
-<summary><b>4. Layout Classes — <code>BorderLayout</code>, <code>GridLayout</code>, &amp; <code>FlowLayout</code></b></summary>
+### 4. Layout Classes (`BorderLayout`, `GridLayout`, dan `FlowLayout`)
 
-`BorderLayout` membagi area atas, tengah, dan bawah; `GridLayout` menata 2 baris teks serta 4 tombol berukuran sama rata; `FlowLayout` memusatkan barisan tombol di bagian bawah.
+`BorderLayout` membagi panel atas, tengah, dan bawah; `GridLayout` menyusun baris teks serta 4 tombol dengan ukuran seragam; `FlowLayout` memusatkan barisan tombol di bagian bawah.
 
 ```java
 // src/StopwatchPanel.java
@@ -131,12 +122,10 @@ add(panelBawah, BorderLayout.SOUTH);
 JPanel panelBawah = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 6));
 JPanel panelTombol = new JPanel(new GridLayout(1, 4, 12, 0));
 ```
-</details>
 
-<details>
-<summary><b>5. Event Listener — <code>ActionListener</code> (<code>@Override actionPerformed</code>)</b></summary>
+### 5. Event Listener (`ActionListener` dengan `@Override actionPerformed`)
 
-Setiap tombol dan `javax.swing.Timer` mendaftarkan `ActionListener` dengan `@Override public void actionPerformed(ActionEvent e)` secara langsung tanpa lambda.
+Setiap tombol (`Start`, `Pause`, `Resume`, `Reset`) dan `javax.swing.Timer` menggunakan `ActionListener` dengan override method `actionPerformed(ActionEvent e)` secara langsung.
 
 ```java
 // src/StopwatchPanel.java
@@ -160,9 +149,8 @@ tombolPause.addActionListener(new ActionListener() {
     }
 });
 ```
-</details>
 
-<img src="docs/divider.svg" width="100%" alt="" />
+---
 
 ## Struktur Proyek
 
@@ -173,35 +161,30 @@ TimeStoneStopwatch/
 │   ├── StopwatchFrame.java     # Top-level Container (JFrame)
 │   ├── StopwatchPanel.java     # Tampilan GUI, layout, tombol, Timer, dan ActionListener
 │   └── Stopwatch.java          # Logika hitungan waktu dan status stopwatch
-├── docs/
-│   ├── header-banner.svg       # Banner animasi SVG bertema Time Stone
-│   ├── divider.svg             # Garis pemisah animasi SVG
-│   └── screenshot-app.png      # Screenshot asli aplikasi
+├── assets/
+│   ├── banner.svg              # Banner animasi SVG tema Doctor Strange
+│   ├── demo.gif                # Rekaman animasi penggunaan aplikasi nyata
+│   └── screenshot.png          # Screenshot statis aplikasi
 ├── .gitignore
 └── README.md
 ```
 
-<img src="docs/divider.svg" width="100%" alt="" />
+---
 
-## Cara Menjalankan
+## Cara Menjalankan Aplikasi
 
-Pastikan Java Development Kit (JDK) sudah terpasang di komputer.
+Pastikan Java Development Kit (JDK) sudah terpasang.
 
+### Windows (PowerShell)
 ```powershell
-# Windows (PowerShell)
 New-Item -ItemType Directory -Force -Path out | Out-Null
 javac -encoding UTF-8 -d out src\*.java
 java -cp out Main
 ```
 
+### Linux / macOS (Bash)
 ```bash
-# Linux / macOS (Bash)
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 ```
-
-<div align="center">
-  <img src="docs/divider.svg" width="100%" alt="" />
-  <sub>Time Stone — Doctor Strange Stopwatch • Dibuat dengan Java Swing</sub>
-</div>
