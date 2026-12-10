@@ -4,7 +4,7 @@
 
 # Time Stone - Doctor Strange Stopwatch
 
-Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange** (kombinasi warna hitam, hijau emerald, dan aksen emas). Aplikasi ini dibuat menggunakan sintaks Java dasar dan konsep Pemrograman Berorientasi Objek (PBO) yang mudah dipahami serta dijelaskan saat presentasi.
+Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange**. Aplikasi ini dibuat menggunakan sintaks **Java** dasar dan konsep Pemrograman Berorientasi Objek (PBO) yang mudah dipahami serta dijelaskan saat presentasi.
 
 ---
 
@@ -19,7 +19,7 @@ Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Docto
 
 ---
 
-## Demo Aplikasi (Animated Preview)
+## Demo Aplikasi
 
 Rekaman langsung dari aplikasi Java Swing saat dijalankan: kondisi awal (`READY`), menekan **Start**, stopwatch berjalan (`RUNNING`), menekan **Pause** (`PAUSED`), menekan **Resume**, lalu menekan **Reset** kembali ke `00:00:00.00`.
 
@@ -65,7 +65,7 @@ Dokumentasi tampilan saat stopwatch sedang berjalan:
 `StopwatchFrame` mewarisi `JFrame` sebagai jendela utama aplikasi yang menampung `StopwatchPanel`, mengatur ukuran jendela, posisi tengah layar, serta menghentikan timer saat jendela ditutup.
 
 ```java
-// src/StopwatchFrame.java
+/src/StopwatchFrame.java
 public final class StopwatchFrame extends JFrame {
     public StopwatchFrame(Stopwatch stopwatch) {
         setTitle("Time Stone - Doctor Strange Stopwatch");
@@ -83,7 +83,7 @@ public final class StopwatchFrame extends JFrame {
 `StopwatchPanel`, `panelAtas`, `panelTengah`, `panelBawah`, dan `panelTombol` menggunakan `JPanel` untuk mengelompokkan judul, kotak waktu berbingkai emas-emerald, serta panel tombol di bagian bawah.
 
 ```java
-// src/StopwatchPanel.java
+/src/StopwatchPanel.java
 JPanel panelTengah = new JPanel(new GridLayout(2, 1, 0, 8));
 panelTengah.setBackground(WARNA_KOTAK);
 
@@ -99,7 +99,7 @@ panelTengah.setBorder(BorderFactory.createCompoundBorder(garisEmas, bingkaiDalam
 `JLabel` menampilkan teks judul, angka stopwatch, dan status; `JButton` menerima klik pengguna untuk mengontrol stopwatch.
 
 ```java
-// src/StopwatchPanel.java
+/src/StopwatchPanel.java
 private final JLabel labelWaktu = new JLabel("00:00:00.00", SwingConstants.CENTER);
 private final JLabel labelStatus = new JLabel("READY", SwingConstants.CENTER);
 private final JButton tombolStart = new JButton("Start");
@@ -113,7 +113,7 @@ private final JButton tombolReset = new JButton("Reset");
 `BorderLayout` membagi panel atas, tengah, dan bawah; `GridLayout` menyusun baris teks serta 4 tombol dengan ukuran seragam; `FlowLayout` memusatkan barisan tombol di bagian bawah.
 
 ```java
-// src/StopwatchPanel.java
+/src/StopwatchPanel.java
 setLayout(new BorderLayout(0, 16));
 add(panelAtas, BorderLayout.NORTH);
 add(panelTengah, BorderLayout.CENTER);
@@ -128,7 +128,7 @@ JPanel panelTombol = new JPanel(new GridLayout(1, 4, 12, 0));
 Setiap tombol (`Start`, `Pause`, `Resume`, `Reset`) dan `javax.swing.Timer` menggunakan `ActionListener` dengan override method `actionPerformed(ActionEvent e)` secara langsung.
 
 ```java
-// src/StopwatchPanel.java
+/src/StopwatchPanel.java
 tombolStart.addActionListener(new ActionListener() {
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -176,14 +176,14 @@ TimeStoneStopwatch/
 Pastikan Java Development Kit (JDK) sudah terpasang.
 
 ### Windows (PowerShell)
-```powershell
+```PowerShell
 New-Item -ItemType Directory -Force -Path out | Out-Null
 javac -encoding UTF-8 -d out src\*.java
 java -cp out Main
 ```
 
 ### Linux / macOS (Bash)
-```bash
+```Bash
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
