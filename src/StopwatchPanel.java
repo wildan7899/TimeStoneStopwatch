@@ -14,7 +14,7 @@ import javax.swing.SwingConstants;
 import javax.swing.Timer;
 import javax.swing.border.Border;
 
-// Intermediate Container Class: JPanel sebagai wadah isi tampilan stopwatch
+// JPanel sebagai wadah isi tampilan stopwatch
 public final class StopwatchPanel extends JPanel {
 
     // Penanda versi class bawaan Java supaya tidak muncul peringatan kuning
