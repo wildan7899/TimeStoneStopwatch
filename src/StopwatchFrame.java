@@ -7,7 +7,7 @@ import javax.swing.JFrame;
 // Top-level Container Class: JFrame sebagai jendela utama aplikasi
 public final class StopwatchFrame extends JFrame {
 
-    // Penanda versi class bawaan Java supaya tidak muncul peringatan kuning
+    // Penanda versi class bawaan Java
     private static final long serialVersionUID = 1L;
 
     private final StopwatchPanel stopwatchPanel;
