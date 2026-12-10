@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Time Stone - Doctor Strange Stopwatch" width="100%" />
+  <img src="assets/banner.svg?v=2" alt="Time Stone - Doctor Strange Stopwatch" width="100%" />
 </p>
 
 # Time Stone - Doctor Strange Stopwatch
