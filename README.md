@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="Time Stone - Doctor Strange Stopwatch" width="100%" />
 </p>
 
-# Time Stone — Doctor Strange Stopwatch
+# Time Stone - Doctor Strange Stopwatch
 
 Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange** (kombinasi warna hitam, hijau emerald, dan aksen emas). Aplikasi ini dibuat menggunakan sintaks Java dasar dan konsep Pemrograman Berorientasi Objek (PBO) yang mudah dipahami serta dijelaskan saat presentasi.
 
@@ -29,9 +29,9 @@ Rekaman langsung dari aplikasi Java Swing saat dijalankan: kondisi awal (`READY`
 
 ---
 
-## Screenshot Statis
+## Screenshot
 
-Dokumentasi tampilan statis aplikasi saat stopwatch sedang berjalan:
+Dokumentasi tampilan saat stopwatch sedang berjalan:
 
 <p align="center">
   <img src="assets/screenshot.png" alt="Screenshot Statis Time Stone Stopwatch" width="560" />
