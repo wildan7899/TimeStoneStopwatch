@@ -2,11 +2,7 @@
   <img src="assets/banner.svg?v=2" alt="Time Stone - Doctor Strange Stopwatch" width="100%" />
 </p>
 
-# Time Stone - Doctor Strange Stopwatch
-
-Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Doctor Strange**. Aplikasi ini dibuat menggunakan sintaks **Java** dasar dan konsep Pemrograman Berorientasi Objek (PBO) yang mudah dipahami serta dijelaskan saat presentasi.
-
----
+Aplikasi stopwatch desktop sederhana yang dibuat menggunakan **Java Swing** untuk tugas eksplorasi GUI mata kuliah Pemrograman Berorientasi Objek (PBO). Tampilannya mengambil tema Doctor Strange dengan warna hitam, hijau emerald, dan emas.
 
 ## Identitas Mahasiswa
 
@@ -17,42 +13,31 @@ Aplikasi desktop stopwatch sederhana berbasis **Java Swing** dengan tema **Docto
 | **Kelas** | 3D |
 | **Mata Kuliah** | Pemrograman Berorientasi Objek (PBO) |
 
----
+## Demo dan Screenshot
 
-## Demo Aplikasi
-
-Rekaman langsung dari aplikasi Java Swing saat dijalankan: kondisi awal (`READY`), menekan **Start**, stopwatch berjalan (`RUNNING`), menekan **Pause** (`PAUSED`), menekan **Resume**, lalu menekan **Reset** kembali ke `00:00:00.00`.
+Preview saat tombol **Start**, **Pause**, **Resume**, dan **Reset** digunakan:
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Demo Animasi Time Stone Stopwatch" width="560" />
+  <img src="assets/demo.gif" alt="Demo Time Stone Stopwatch" width="540" />
 </p>
 
----
-
-## Screenshot
-
-Dokumentasi tampilan saat stopwatch sedang berjalan:
+Screenshot statis saat stopwatch sedang berjalan:
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Screenshot Statis Time Stone Stopwatch" width="560" />
+  <img src="assets/screenshot.png" alt="Screenshot Time Stone Stopwatch" width="540" />
 </p>
 
----
+## Fitur
 
-## Fitur Utama
+- **Start**: memulai hitungan waktu dari `00:00:00.00`.
+- **Pause**: menjeda stopwatch sementara.
+- **Resume**: melanjutkan stopwatch dari waktu terakhir.
+- **Reset**: mengembalikan waktu ke nol dan status ke `READY`.
+- **Status dan Format Waktu**: menampilkan waktu `HH:mm:ss.SS` serta status `READY`, `RUNNING`, atau `PAUSED` secara otomatis.
 
-- **Start**: Memulai penghitungan waktu dari `00:00:00.00`.
-- **Pause**: Menghentikan sementara stopwatch tanpa mereset angka.
-- **Resume**: Melanjutkan stopwatch dari waktu terakhir saat dijeda.
-- **Reset**: Mengembalikan waktu ke `00:00:00.00` dan status ke `READY`.
-- **Format `HH:mm:ss.SS`**: Menggunakan variabel sederhana (`jam`, `menit`, `detik`, `seperseratusDetik`) yang diperbarui oleh `javax.swing.Timer` setiap 10 milidetik.
-- **Indikator Status**: Menampilkan status `READY`, `RUNNING`, atau `PAUSED` dan mengatur tombol aktif/nonaktif secara otomatis.
+## Lima Komponen Utama GUI
 
----
-
-## Lima Komponen Utama GUI yang Digunakan
-
-| No | Kategori Komponen | Class / Interface | Lokasi File |
+| No | Komponen GUI | Class / Interface | File |
 | :---: | :--- | :--- | :--- |
 | 1 | Top-level Container Class | `JFrame` | [`src/StopwatchFrame.java`](src/StopwatchFrame.java) |
 | 2 | Intermediate Container Class | `JPanel` | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
@@ -60,12 +45,12 @@ Dokumentasi tampilan saat stopwatch sedang berjalan:
 | 4 | Layout Classes | `BorderLayout`, `GridLayout`, `FlowLayout` | [`src/StopwatchFrame.java`](src/StopwatchFrame.java), [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
 | 5 | Event Listener | `ActionListener` (`@Override actionPerformed`) | [`src/StopwatchPanel.java`](src/StopwatchPanel.java) |
 
-### 1. Top-level Container Class (`javax.swing.JFrame`)
+### 1. Top-level Container Class (`JFrame`)
 
-`StopwatchFrame` mewarisi `JFrame` sebagai jendela utama aplikasi yang menampung `StopwatchPanel`, mengatur ukuran jendela, posisi tengah layar, serta menghentikan timer saat jendela ditutup.
+`StopwatchFrame` mewarisi `JFrame` sebagai jendela utama aplikasi yang menampung `StopwatchPanel` dan menghentikan timer saat jendela ditutup.
 
 ```java
-/src/StopwatchFrame.java
+// src/StopwatchFrame.java
 public final class StopwatchFrame extends JFrame {
     public StopwatchFrame(Stopwatch stopwatch) {
         setTitle("Time Stone - Doctor Strange Stopwatch");
@@ -78,12 +63,12 @@ public final class StopwatchFrame extends JFrame {
 }
 ```
 
-### 2. Intermediate Container Class (`javax.swing.JPanel`)
+### 2. Intermediate Container Class (`JPanel`)
 
-`StopwatchPanel`, `panelAtas`, `panelTengah`, `panelBawah`, dan `panelTombol` menggunakan `JPanel` untuk mengelompokkan judul, kotak waktu berbingkai emas-emerald, serta panel tombol di bagian bawah.
+`StopwatchPanel`, `panelAtas`, `panelTengah`, `panelBawah`, dan `panelTombol` memakai `JPanel` untuk mengelompokkan bagian judul, kotak waktu, dan barisan tombol.
 
 ```java
-/src/StopwatchPanel.java
+// src/StopwatchPanel.java
 JPanel panelTengah = new JPanel(new GridLayout(2, 1, 0, 8));
 panelTengah.setBackground(WARNA_KOTAK);
 
@@ -94,12 +79,12 @@ Border bingkaiDalam = BorderFactory.createCompoundBorder(jarakGaris, garisHijau)
 panelTengah.setBorder(BorderFactory.createCompoundBorder(garisEmas, bingkaiDalam));
 ```
 
-### 3. Atomic Component Class (`javax.swing.JLabel` dan `javax.swing.JButton`)
+### 3. Atomic Component Class (`JLabel` dan `JButton`)
 
-`JLabel` menampilkan teks judul, angka stopwatch, dan status; `JButton` menerima klik pengguna untuk mengontrol stopwatch.
+`JLabel` digunakan untuk menampilkan judul, waktu, dan status. `JButton` digunakan untuk tombol kontrol stopwatch.
 
 ```java
-/src/StopwatchPanel.java
+// src/StopwatchPanel.java
 private final JLabel labelWaktu = new JLabel("00:00:00.00", SwingConstants.CENTER);
 private final JLabel labelStatus = new JLabel("READY", SwingConstants.CENTER);
 private final JButton tombolStart = new JButton("Start");
@@ -108,12 +93,12 @@ private final JButton tombolResume = new JButton("Resume");
 private final JButton tombolReset = new JButton("Reset");
 ```
 
-### 4. Layout Classes (`BorderLayout`, `GridLayout`, dan `FlowLayout`)
+### 4. Layout Classes (`BorderLayout`, `GridLayout`, `FlowLayout`)
 
-`BorderLayout` membagi panel atas, tengah, dan bawah; `GridLayout` menyusun baris teks serta 4 tombol dengan ukuran seragam; `FlowLayout` memusatkan barisan tombol di bagian bawah.
+`BorderLayout` membagi area atas, tengah, dan bawah. `GridLayout` menyusun baris teks dan 4 tombol dengan ukuran sama rata. `FlowLayout` memusatkan grup tombol di bagian bawah.
 
 ```java
-/src/StopwatchPanel.java
+// src/StopwatchPanel.java
 setLayout(new BorderLayout(0, 16));
 add(panelAtas, BorderLayout.NORTH);
 add(panelTengah, BorderLayout.CENTER);
@@ -123,12 +108,12 @@ JPanel panelBawah = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 6));
 JPanel panelTombol = new JPanel(new GridLayout(1, 4, 12, 0));
 ```
 
-### 5. Event Listener (`ActionListener` dengan `@Override actionPerformed`)
+### 5. Event Listener (`ActionListener`)
 
-Setiap tombol (`Start`, `Pause`, `Resume`, `Reset`) dan `javax.swing.Timer` menggunakan `ActionListener` dengan override method `actionPerformed(ActionEvent e)` secara langsung.
+Setiap tombol (`Start`, `Pause`, `Resume`, `Reset`) dan `javax.swing.Timer` menggunakan `ActionListener` dengan override method `actionPerformed(ActionEvent e)`.
 
 ```java
-/src/StopwatchPanel.java
+// src/StopwatchPanel.java
 tombolStart.addActionListener(new ActionListener() {
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -150,40 +135,36 @@ tombolPause.addActionListener(new ActionListener() {
 });
 ```
 
----
-
 ## Struktur Proyek
 
 ```text
 TimeStoneStopwatch/
 ├── src/
-│   ├── Main.java               # Entry point aplikasi (SwingUtilities.invokeLater)
-│   ├── StopwatchFrame.java     # Top-level Container (JFrame)
-│   ├── StopwatchPanel.java     # Tampilan GUI, layout, tombol, Timer, dan ActionListener
-│   └── Stopwatch.java          # Logika hitungan waktu dan status stopwatch
+│   ├── Main.java               # Titik awal untuk menjalankan aplikasi
+│   ├── StopwatchFrame.java     # Jendela utama (JFrame)
+│   ├── StopwatchPanel.java     # Tampilan stopwatch, layout, tombol, dan ActionListener
+│   └── Stopwatch.java          # Hitungan waktu dan status stopwatch
 ├── assets/
-│   ├── banner.svg              # Banner animasi SVG tema Doctor Strange
-│   ├── demo.gif                # Rekaman animasi penggunaan aplikasi nyata
-│   └── screenshot.png          # Screenshot statis aplikasi
+│   ├── banner.svg              # Banner animasi tema Doctor Strange
+│   ├── demo.gif                # Demo animasi aplikasi
+│   └── screenshot.png          # Screenshot aplikasi
 ├── .gitignore
 └── README.md
 ```
 
----
+## Cara Menjalankan
 
-## Cara Menjalankan Aplikasi
+Pastikan JDK sudah terpasang, lalu jalankan perintah berikut dari folder proyek.
 
-Pastikan Java Development Kit (JDK) sudah terpasang.
-
-### Windows (PowerShell)
-```PowerShell
+**Windows (PowerShell):**
+```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
 javac -encoding UTF-8 -d out src\*.java
 java -cp out Main
 ```
 
-### Linux / macOS (Bash)
-```Bash
+**Linux / macOS (Bash):**
+```bash
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
