@@ -15,7 +15,7 @@ import javax.swing.Timer;
 import javax.swing.border.Border;
 
 // JPanel sebagai wadah isi tampilan stopwatch
-public final class StopwatchPanel extends JPanel {
+public final class StopwatchPanel extends JPanel implements ActionListener {
 
     // Penanda versi class bawaan Java supaya tidak muncul peringatan kuning
     private static final long serialVersionUID = 1L;
@@ -45,13 +45,7 @@ public final class StopwatchPanel extends JPanel {
         this.stopwatch = stopwatch;
 
         // Timer otomatis memanggil actionPerformed setiap 10 milidetik
-        this.timer = new Timer(10, new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                stopwatch.tambahWaktu();
-                labelWaktu.setText(stopwatch.ambilTeksWaktu());
-            }
-        });
+        this.timer = new Timer(10, this);
 
         // Layout Class 1: BorderLayout membagi area atas, tengah, dan bawah
         setLayout(new BorderLayout(0, 16));
@@ -111,46 +105,11 @@ public final class StopwatchPanel extends JPanel {
         panelTombol.add(tombolReset);
         panelBawah.add(panelTombol);
 
-        // Event Listener: setiap tombol pakai ActionListener dengan override actionPerformed
-        tombolStart.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                stopwatch.start();
-                if (!timer.isRunning()) {
-                    timer.start();
-                }
-                updateTampilan();
-            }
-        });
-
-        tombolPause.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                stopwatch.pause();
-                timer.stop();
-                updateTampilan();
-            }
-        });
-
-        tombolResume.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                stopwatch.resume();
-                if (!timer.isRunning()) {
-                    timer.start();
-                }
-                updateTampilan();
-            }
-        });
-
-        tombolReset.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                timer.stop();
-                stopwatch.reset();
-                updateTampilan();
-            }
-        });
+        // Event Listener: semua tombol dan timer ditangani oleh actionPerformed
+        tombolStart.addActionListener(this);
+        tombolPause.addActionListener(this);
+        tombolResume.addActionListener(this);
+        tombolReset.addActionListener(this);
 
         add(panelAtas, BorderLayout.NORTH);
         add(panelTengah, BorderLayout.CENTER);
@@ -204,6 +163,35 @@ public final class StopwatchPanel extends JPanel {
         warnaiTombol(tombolPause, false);
         warnaiTombol(tombolResume, true);
         warnaiTombol(tombolReset, false);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Object sumber = e.getSource();
+        if (sumber == timer) {
+            stopwatch.tambahWaktu();
+            labelWaktu.setText(stopwatch.ambilTeksWaktu());
+        } else if (sumber == tombolStart) {
+            stopwatch.start();
+            if (!timer.isRunning()) {
+                timer.start();
+            }
+            updateTampilan();
+        } else if (sumber == tombolPause) {
+            stopwatch.pause();
+            timer.stop();
+            updateTampilan();
+        } else if (sumber == tombolResume) {
+            stopwatch.resume();
+            if (!timer.isRunning()) {
+                timer.start();
+            }
+            updateTampilan();
+        } else if (sumber == tombolReset) {
+            timer.stop();
+            stopwatch.reset();
+            updateTampilan();
+        }
     }
 
     public void hentikanTimer() {
