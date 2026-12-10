@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="900" height="230">
+  <defs>
+    <radialGradient id="emeraldGlow" cx="18%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#065F46" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#090D0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8860B"/>
+      <stop offset="50%" stop-color="#F5D061"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B09"/>
+      <stop offset="55%" stop-color="#0C1712"/>
+      <stop offset="100%" stop-color="#090D0B"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseCore {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes shimmerLine {
+      0% { stroke-dashoffset: 600; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .ring-outer {
+      transform-origin: 150px 115px;
+      animation: spinCW 26s linear infinite;
+    }
+    .ring-inner {
+      transform-origin: 150px 115px;
+      animation: spinCCW 18s linear infinite;
+    }
+    .stone-core {
+      transform-origin: 150px 115px;
+      animation: pulseCore 3.2s ease-in-out infinite;
+    }
+    .accent-line {
+      stroke-dasharray: 600;
+      animation: shimmerLine 2.4s ease-out forwards;
+    }
+  </style>
+
+  <!-- Background & border -->
+  <rect x="1" y="1" width="898" height="228" rx="14" fill="url(#bgGrad)" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="1" y="1" width="898" height="228" rx="14" fill="url(#emeraldGlow)"/>
+
+  <!-- Animated Time Stone Mystic Rings (Left) -->
+  <g class="ring-outer">
+    <circle cx="150" cy="115" r="74" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="10 6"/>
+    <circle cx="150" cy="115" r="64" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
+    <polygon points="150,47 218,115 150,183 82,115" fill="none" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.2"/>
+  </g>
+
+  <g class="ring-inner">
+    <circle cx="150" cy="115" r="52" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="18 8 4 8"/>
+    <rect x="113" y="78" width="74" height="74" fill="none" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
+  </g>
+
+  <g class="stone-core">
+    <circle cx="150" cy="115" r="24" fill="#10B981" fill-opacity="0.22"/>
+    <polygon points="150,94 166,115 150,136 134,115" fill="#34D399" stroke="#D1FAE5" stroke-width="1.2"/>
+  </g>
+
+  <!-- Typography (Right) -->
+  <text x="275" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold" fill="url(#goldGrad)" letter-spacing="4">TIME STONE</text>
+  <text x="277" y="124" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#34D399" letter-spacing="3">DOCTOR STRANGE STOPWATCH</text>
+
+  <line class="accent-line" x1="277" y1="142" x2="825" y2="142" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.7"/>
+
+  <text x="277" y="170" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
+    Aplikasi Desktop Java Swing • Eksplorasi 5 Komponen Utama GUI (PBO)
+  </text>
+  <text x="277" y="193" font-family="'Consolas', 'Courier New', monospace" font-size="12" fill="#94A3B8">
+    HH:mm:ss.SS  |  Start • Pause • Resume • Reset  |  Zero External Libraries
+  </text>
+</svg>
